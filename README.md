@@ -1,159 +1,174 @@
-# Supabase CLI
+# 🚀 Linkko Dash
 
-[![Coverage Status](https://coveralls.io/repos/github/supabase/cli/badge.svg?branch=main)](https://coveralls.io/github/supabase/cli?branch=main) [![Bitbucket Pipelines](https://img.shields.io/bitbucket/pipelines/supabase-cli/setup-cli/master?style=flat-square&label=Bitbucket%20Canary)](https://bitbucket.org/supabase-cli/setup-cli/pipelines) [![Gitlab Pipeline Status](https://img.shields.io/gitlab/pipeline-status/sweatybridge%2Fsetup-cli?label=Gitlab%20Canary)
-](https://gitlab.com/sweatybridge/setup-cli/-/pipelines)
+Plataforma completa para gestão de workspaces, projetos e equipes. Sistema moderno construído com Next.js 15, Supabase e TypeScript.
 
-[Supabase](https://supabase.io) is an open source Firebase alternative. We're building the features of Firebase using enterprise-grade open source tools.
+## ✨ Funcionalidades
 
-This repository contains all the functionality for Supabase CLI.
+### 🔐 **Autenticação Completa**
+- Login/logout com Supabase Auth
+- Validação de formulários com React Hook Form + Zod
+- Hook `useAuth` personalizado
+- Middleware de proteção de rotas
+- Redirecionamento automático baseado em roles
 
-- [x] Running Supabase locally
-- [x] Managing database migrations
-- [x] Creating and deploying Supabase Functions
-- [x] Generating types directly from your database schema
-- [x] Making authenticated HTTP requests to [Management API](https://supabase.com/docs/reference/api/introduction)
+### 🏗️ **Arquitetura Moderna**
+- **Next.js 15** com App Router
+- **Route Groups** para organização (`(auth)`, `(workspaces)`, `(admin)`)
+- **TypeScript** em toda a aplicação
+- **Tailwind CSS** + **shadcn/ui** para interface
+- **Supabase** como backend
 
-## Getting started
+### 👥 **Sistema Multi-Role**
+- **Super Admin**: Painel administrativo completo
+- **Usuários**: Acesso a workspaces específicos
+- **Workspace Members**: Gestão via tabela `workspace_members`
+- **Onboarding** automático para novos usuários
 
-### Install the CLI
+### ⚡ **Funcionalidades Avançadas**
+- **Edge Functions** para automação
+- **Database Webhooks** para eventos
+- **Middleware inteligente** para roteamento
+- **Criação automática** de perfis
+- **Layouts responsivos** para todas as áreas
 
-Available via [NPM](https://www.npmjs.com) as dev dependency. To install:
+## 🛠️ Stack Tecnológica
 
-```bash
-npm i supabase --save-dev
-```
+- **Frontend**: Next.js 15, React 18, TypeScript
+- **Styling**: Tailwind CSS, shadcn/ui
+- **Backend**: Supabase (PostgreSQL, Auth, Edge Functions)
+- **Validação**: Zod, React Hook Form
+- **Deploy**: Vercel (frontend), Supabase (backend)
 
-To install the beta release channel:
+## 📦 Instalação
 
-```bash
-npm i supabase@beta --save-dev
-```
+### Pré-requisitos
+- Node.js 18+
+- npm/yarn/pnpm
+- Conta no Supabase
 
-When installing with yarn 4, you need to disable experimental fetch with the following nodejs config.
-
-```
-NODE_OPTIONS=--no-experimental-fetch yarn add supabase
-```
-
-> **Note**
-For Bun versions below v1.0.17, you must add `supabase` as a [trusted dependency](https://bun.sh/guides/install/trusted) before running `bun add -D supabase`.
-
-<details>
-  <summary><b>macOS</b></summary>
-
-  Available via [Homebrew](https://brew.sh). To install:
-
-  ```sh
-  brew install supabase/tap/supabase
-  ```
-
-  To install the beta release channel:
-  
-  ```sh
-  brew install supabase/tap/supabase-beta
-  brew link --overwrite supabase-beta
-  ```
-  
-  To upgrade:
-
-  ```sh
-  brew upgrade supabase
-  ```
-</details>
-
-<details>
-  <summary><b>Windows</b></summary>
-
-  Available via [Scoop](https://scoop.sh). To install:
-
-  ```powershell
-  scoop bucket add supabase https://github.com/supabase/scoop-bucket.git
-  scoop install supabase
-  ```
-
-  To upgrade:
-
-  ```powershell
-  scoop update supabase
-  ```
-</details>
-
-<details>
-  <summary><b>Linux</b></summary>
-
-  Available via [Homebrew](https://brew.sh) and Linux packages.
-
-  #### via Homebrew
-
-  To install:
-
-  ```sh
-  brew install supabase/tap/supabase
-  ```
-
-  To upgrade:
-
-  ```sh
-  brew upgrade supabase
-  ```
-
-  #### via Linux packages
-
-  Linux packages are provided in [Releases](https://github.com/supabase/cli/releases). To install, download the `.apk`/`.deb`/`.rpm`/`.pkg.tar.zst` file depending on your package manager and run the respective commands.
-
-  ```sh
-  sudo apk add --allow-untrusted <...>.apk
-  ```
-
-  ```sh
-  sudo dpkg -i <...>.deb
-  ```
-
-  ```sh
-  sudo rpm -i <...>.rpm
-  ```
-
-  ```sh
-  sudo pacman -U <...>.pkg.tar.zst
-  ```
-</details>
-
-<details>
-  <summary><b>Other Platforms</b></summary>
-
-  You can also install the CLI via [go modules](https://go.dev/ref/mod#go-install) without the help of package managers.
-
-  ```sh
-  go install github.com/supabase/cli@latest
-  ```
-
-  Add a symlink to the binary in `$PATH` for easier access:
-
-  ```sh
-  ln -s "$(go env GOPATH)/bin/cli" /usr/bin/supabase
-  ```
-
-  This works on other non-standard Linux distros.
-</details>
-
-<details>
-  <summary><b>Community Maintained Packages</b></summary>
-
-  Available via [pkgx](https://pkgx.sh/). Package script [here](https://github.com/pkgxdev/pantry/blob/main/projects/supabase.com/cli/package.yml).
-  To install in your working directory:
-
-  ```bash
-  pkgx install supabase
-  ```
-
-  Available via [Nixpkgs](https://nixos.org/). Package script [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/supabase-cli/default.nix).
-</details>
-
-### Run the CLI
+### 1. Clone o repositório
 
 ```bash
-supabase bootstrap
+git clone https://github.com/linkkotech/linkko-dash.git
+cd linkko-dash
 ```
+
+### 2. Instale as dependências
+```bash
+npm install
+```
+
+### 3. Configure as variáveis de ambiente
+```bash
+cp .env.example .env.local
+```
+
+Edite `.env.local` com suas credenciais do Supabase:
+```env
+NEXT_PUBLIC_SUPABASE_URL=sua-url-do-supabase
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sua-chave-anonima
+```
+
+### 4. Configure o banco de dados
+Execute os scripts SQL no dashboard do Supabase:
+1. `database_check.sql` - Verificar estrutura
+2. `update_profiles_schema.sql` - Atualizar se necessário
+
+### 5. Configure a Supabase CLI (opcional)
+```bash
+npx supabase login
+npx supabase link --project-ref seu-project-ref
+```
+
+### 6. Inicie o servidor
+```bash
+npm run dev
+```
+
+Acesse [http://localhost:3000](http://localhost:3000)
+
+## 📁 Estrutura do Projeto
+
+```
+linkko-dash/
+├── src/
+│   ├── app/
+│   │   ├── (auth)/           # Páginas de autenticação
+│   │   ├── (workspaces)/     # Área do cliente
+│   │   ├── (admin)/          # Painel administrativo
+│   │   ├── layout.tsx        # Layout raiz
+│   │   └── page.tsx          # Página inicial
+│   ├── components/
+│   │   ├── ui/               # Componentes shadcn/ui
+│   │   ├── admin/            # Componentes do admin
+│   │   └── workspace/        # Componentes do workspace
+│   ├── hooks/
+│   │   └── useAuth.ts        # Hook de autenticação
+│   ├── lib/
+│   │   ├── supabase/         # Clientes Supabase
+│   │   └── utils.ts          # Utilitários
+│   └── middleware.ts         # Middleware de proteção
+├── supabase/
+│   ├── functions/            # Edge Functions
+│   └── config.toml           # Configuração do Supabase
+└── *.sql                     # Scripts de banco
+  ```
+
+## 🚀 Deploy e Produção
+
+### Deploy no Vercel
+
+1. Conecte seu repositório ao Vercel
+2. Configure as variáveis de ambiente:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+3. Deploy automático a cada push na main
+
+### Edge Functions
+
+As Edge Functions estão em `supabase/functions/`. Para deploy:
+
+```bash
+supabase functions deploy create-profile-on-signup
+```
+
+## 📚 Documentação da API
+
+### Hooks Principais
+
+#### useAuth
+Hook principal para autenticação com estado global e métodos:
+- `signInWithPassword(email, password)`
+- `signUp(email, password, fullName)`  
+- `signOut()`
+- `user` - usuário atual
+- `loading` - estado de carregamento
+
+### Middleware
+Proteção automática de rotas baseada em:
+- Status de autenticação
+- Roles de usuário (admin, member)
+- Membros de workspace
+
+## 🤝 Contribuição
+
+1. Fork do projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/nova-feature`)
+3. Commit suas mudanças (`git commit -am 'Adiciona nova feature'`)
+4. Push para a branch (`git push origin feature/nova-feature`)
+5. Abra um Pull Request
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
+
+## 🆘 Suporte
+
+Para suporte e dúvidas:
+- Abra uma issue no GitHub
+- Consulte a documentação do Supabase
+- Verifique os logs do console para debugging
+
 
 Or using npx:
 
